@@ -1,0 +1,1063 @@
+/* ==========================================================================
+   ORNALI — Folha de estilo
+   Marca: decoração de eventos e personalizados
+   ------------------------------------------------------------------------
+   COMO EDITAR AS CORES:
+   Todas as cores da marca estão centralizadas em :root, logo abaixo.
+   ========================================================================== */
+
+:root {
+  /* ---- Paleta oficial da marca (ALTERE AQUI para mudar as cores em todo o site) ---- */
+  --azul: #39447b;          /* Azul profundo — cor principal */
+  --azul-escuro: #2b3260;   /* Variação mais escura, para fundos e hover */
+  --azul-suave: #5b6596;    /* Azul suavizado, para textos secundários sobre fundo escuro */
+  --bege: #f5f1e7;          /* Bege / off-white — áreas de descanso */
+  --bege-claro: #fbfaf6;    /* Bege quase branco, para alternância sutil de seções */
+  --dourado: #c8ae82;       /* Dourado — apenas em detalhes */
+  --dourado-escuro: #8a6c42;/* Dourado mais escuro, para texto sobre bege (contraste acessível) */
+  --branco: #ffffff;
+
+  /* ---- Tipografia ---- */
+  --fonte-display: "Fraunces", "Iowan Old Style", serif;
+  --fonte-corpo: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* ---- Escala e ritmo ---- */
+  --max-largura: 1120px;
+  --largura-leitura: 62ch;
+  --raio: 2px;
+  --duracao: 420ms;
+  --facilitador: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Reset básico ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bege);
+  color: var(--azul);
+  font-family: var(--fonte-corpo);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--fonte-display);
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.envolucro {
+  width: 100%;
+  max-width: var(--max-largura);
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.rotulo {
+  font-family: var(--fonte-corpo);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.foco-visivel:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--dourado-escuro);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Filete ornamental (motivo da marca — linha fina + ponto dourado)
+   ========================================================================== */
+
+.filete {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.filete::before,
+.filete::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.filete__ponto {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dourado);
+  flex-shrink: 0;
+}
+
+.filete--curta {
+  max-width: 120px;
+  margin: 0 auto;
+}
+
+.filete--esquerda {
+  max-width: 90px;
+  margin: 0;
+}
+.filete--esquerda::after {
+  display: none;
+}
+
+/* ==========================================================================
+   Navegação
+   ========================================================================== */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px 0;
+  transition: background var(--duracao) var(--facilitador),
+    box-shadow var(--duracao) var(--facilitador),
+    padding var(--duracao) var(--facilitador);
+}
+
+.nav.nav--rolada {
+  background: rgba(245, 241, 231, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(57, 68, 123, 0.1);
+  padding: 10px 0;
+}
+
+.nav__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav__marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav__marca img {
+  height: 40px;
+  width: auto;
+  transition: height var(--duracao) var(--facilitador);
+}
+
+.nav.nav--rolada .nav__marca img {
+  height: 32px;
+}
+
+.nav__links {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .nav__links a {
+    font-size: 0.92rem;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .nav__links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--dourado-escuro);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duracao) var(--facilitador);
+  }
+  .nav__links a:hover::after,
+  .nav__links a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+.nav__acoes {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav__whats {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .nav__whats {
+    display: inline-flex;
+  }
+}
+
+.nav__alterna {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 1px solid rgba(57, 68, 123, 0.25);
+  border-radius: 50%;
+  color: var(--azul);
+}
+
+@media (min-width: 860px) {
+  .nav__alterna {
+    display: none;
+  }
+}
+
+.nav__alterna svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Menu mobile */
+.menu-movel {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: var(--azul);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--duracao) var(--facilitador),
+    visibility var(--duracao), transform var(--duracao) var(--facilitador);
+}
+
+.menu-movel.aberto {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu-movel a {
+  font-family: var(--fonte-display);
+  font-size: 1.7rem;
+  color: var(--bege);
+}
+
+.menu-movel .botao {
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   Botões
+   ========================================================================== */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 34px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background var(--duracao) var(--facilitador),
+    color var(--duracao) var(--facilitador),
+    border-color var(--duracao) var(--facilitador),
+    transform var(--duracao) var(--facilitador);
+}
+
+.botao:active {
+  transform: scale(0.98);
+}
+
+.botao--contorno-azul {
+  border-color: var(--azul);
+  color: var(--azul);
+  background: transparent;
+}
+.botao--contorno-azul:hover {
+  background: var(--azul);
+  color: var(--bege);
+}
+
+.botao--azul {
+  background: var(--azul);
+  color: var(--bege);
+}
+.botao--azul:hover {
+  background: var(--azul-escuro);
+}
+
+.botao--contorno-claro {
+  border-color: rgba(245, 241, 231, 0.55);
+  color: var(--bege);
+  background: transparent;
+}
+.botao--contorno-claro:hover {
+  background: var(--bege);
+  color: var(--azul);
+  border-color: var(--bege);
+}
+
+.botao--dourado {
+  background: var(--dourado);
+  color: var(--azul-escuro);
+}
+.botao--dourado:hover {
+  background: var(--bege);
+}
+
+.botao svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Seções — estrutura geral
+   ========================================================================== */
+
+section {
+  position: relative;
+}
+
+.secao {
+  padding: 96px 0;
+}
+
+@media (min-width: 860px) {
+  .secao {
+    padding: 140px 0;
+  }
+}
+
+.secao--clara {
+  background: var(--bege-claro);
+}
+
+.secao--bege {
+  background: var(--bege);
+}
+
+.secao--azul {
+  background: var(--azul);
+  color: var(--bege);
+}
+
+.secao__eyebrow {
+  color: var(--dourado-escuro);
+  margin-bottom: 18px;
+}
+
+.secao--azul .secao__eyebrow {
+  color: var(--dourado);
+}
+
+.secao__titulo {
+  font-size: 2.1rem;
+  max-width: 16ch;
+}
+
+@media (min-width: 640px) {
+  .secao__titulo {
+    font-size: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 0 80px;
+  background: var(--bege);
+  overflow: hidden;
+}
+
+.hero__campo {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__logo {
+  width: 190px;
+  max-width: 62vw;
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: subir-suave 1100ms var(--facilitador) 120ms forwards;
+}
+
+@media (min-width: 640px) {
+  .hero__logo {
+    width: 230px;
+  }
+}
+
+.hero__titulo {
+  font-size: 2.5rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--azul);
+  margin-top: 22px;
+  opacity: 0;
+  animation: subir-suave 1100ms var(--facilitador) 320ms forwards;
+}
+
+@media (min-width: 640px) {
+  .hero__titulo {
+    font-size: 3.6rem;
+  }
+}
+
+.hero__sub {
+  margin-top: 20px;
+  max-width: 34ch;
+  font-size: 1.05rem;
+  color: var(--azul-suave);
+  opacity: 0;
+  animation: subir-suave 1100ms var(--facilitador) 480ms forwards;
+}
+
+.hero__acoes {
+  margin-top: 40px;
+  opacity: 0;
+  animation: subir-suave 1100ms var(--facilitador) 620ms forwards;
+}
+
+.hero__rolar {
+  position: absolute;
+  bottom: -64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--azul-suave);
+  opacity: 0;
+  animation: aparecer 900ms var(--facilitador) 1000ms forwards;
+}
+
+.hero__rolar span {
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.hero__rolar-linha {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(var(--dourado-escuro), transparent);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero__rolar-linha::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  background: linear-gradient(var(--azul), transparent);
+  animation: gotejar 2.2s ease-in-out infinite;
+}
+
+@keyframes subir-suave {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gotejar {
+  0% {
+    top: -34px;
+  }
+  60%,
+  100% {
+    top: 34px;
+  }
+}
+
+/* ==========================================================================
+   Apresentação
+   ========================================================================== */
+
+.apresentacao__grade {
+  display: grid;
+  gap: 36px;
+}
+
+@media (min-width: 860px) {
+  .apresentacao__grade {
+    grid-template-columns: 0.85fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+}
+
+.apresentacao__titulo {
+  font-size: 2.1rem;
+  position: sticky;
+  top: 120px;
+}
+
+@media (min-width: 640px) {
+  .apresentacao__titulo {
+    font-size: 2.6rem;
+  }
+}
+
+.apresentacao__texto p {
+  max-width: var(--largura-leitura);
+  color: var(--azul-escuro);
+  text-align: justify;
+}
+
+.apresentacao__texto p + p {
+  margin-top: 20px;
+  text-align: justify;
+
+}
+
+/* ==========================================================================
+   O que celebramos
+   ========================================================================== */
+
+.celebra__cabecalho {
+  text-align: center;
+  max-width: 42ch;
+  margin: 0 auto 56px;
+}
+
+.celebra__grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .celebra__grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+}
+
+@media (min-width: 960px) {
+  .celebra__grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+}
+
+.categoria {
+  border: 1px solid rgba(57, 68, 123, 0.22);
+  padding: 26px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  background: var(--bege-claro);
+  transition: border-color var(--duracao) var(--facilitador),
+    transform var(--duracao) var(--facilitador),
+    background var(--duracao) var(--facilitador);
+}
+
+.categoria:hover,
+.categoria:focus-visible {
+  border-color: var(--dourado);
+  background: var(--branco);
+  transform: translateY(-4px);
+}
+
+.categoria svg {
+  width: 30px;
+  height: 30px;
+  stroke: var(--azul);
+  transition: stroke var(--duracao) var(--facilitador);
+}
+
+.categoria:hover svg {
+  stroke: var(--dourado-escuro);
+}
+
+.categoria span {
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.celebra__rodape {
+  margin-top: 56px;
+  text-align: center;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--azul-escuro);
+  max-width: 38ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   Nosso jeito de criar (painel azul)
+   ========================================================================== */
+
+.jeito__topo {
+  max-width: 48ch;
+  margin-bottom: 64px;
+}
+
+.jeito__topo p {
+  margin-top: 18px;
+  color: rgba(245, 241, 231, 0.8);
+  font-size: 1.05rem;
+}
+
+.jeito__grade {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 760px) {
+  .jeito__grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.jeito__item {
+  padding: 30px 0;
+  border-top: 1px solid rgba(245, 241, 231, 0.2);
+}
+
+@media (min-width: 760px) {
+  .jeito__item {
+    padding: 6px 40px;
+    border-top: none;
+    border-left: 1px solid rgba(245, 241, 231, 0.2);
+  }
+  .jeito__item:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+.jeito__numero {
+  display: block;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--dourado);
+  margin-bottom: 14px;
+}
+
+.jeito__item h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.jeito__item p {
+  color: rgba(245, 241, 231, 0.78);
+  font-size: 0.98rem;
+  max-width: 30ch;
+}
+
+/* ==========================================================================
+   Como funciona
+   ========================================================================== */
+
+.etapas {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.etapa {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 22px;
+  position: relative;
+  padding-bottom: 48px;
+}
+
+.etapa:last-child {
+  padding-bottom: 0;
+}
+
+.etapa__linha {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.etapa__linha::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  bottom: -48px;
+  width: 1px;
+  background: rgba(57, 68, 123, 0.22);
+}
+
+.etapa:last-child .etapa__linha::before {
+  display: none;
+}
+
+.etapa__numero {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--dourado);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  background: var(--bege-claro);
+  position: relative;
+  z-index: 1;
+}
+
+.etapa__corpo {
+  padding-top: 6px;
+}
+
+.etapa__corpo h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.etapa__corpo p {
+  color: var(--azul-escuro);
+  max-width: 40ch;
+}
+
+/* ==========================================================================
+   Diferencial
+   ========================================================================== */
+
+.diferencial__grade {
+  display: grid;
+  gap: 48px;
+}
+
+@media (min-width: 860px) {
+  .diferencial__grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+  }
+}
+
+.diferencial__texto p {
+  margin-top: 16px;
+  max-width: var(--largura-leitura);
+  color: var(--azul-escuro);
+  font-size: 1.05rem;
+}
+
+.diferencial__lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.diferencial__lista li {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(57, 68, 123, 0.15);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--fonte-display);
+  font-size: 1.1rem;
+}
+
+.diferencial__lista li:first-child {
+  padding-top: 0;
+}
+
+.diferencial__lista li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dourado);
+  flex-shrink: 0;
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   CTA orçamento (painel azul de destaque)
+   ========================================================================== */
+
+.cta {
+  text-align: center;
+}
+
+.cta__titulo {
+  font-size: 2.3rem;
+  font-style: italic;
+  font-weight: 400;
+  max-width: 18ch;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .cta__titulo {
+    font-size: 3.2rem;
+  }
+}
+
+.cta__sub {
+  margin: 22px auto 0;
+  max-width: 42ch;
+  color: rgba(245, 241, 231, 0.82);
+  font-size: 1.05rem;
+}
+
+.cta__acoes {
+  margin-top: 44px;
+}
+
+/* ==========================================================================
+   Instagram
+   ========================================================================== */
+
+.instagram {
+  text-align: center;
+}
+
+.instagram__marca {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 26px;
+  color: var(--dourado-escuro);
+}
+
+.instagram h2 {
+  font-size: 1.7rem;
+}
+
+.instagram p {
+  margin-top: 12px;
+  color: var(--azul-suave);
+  color: var(--azul-escuro);
+  opacity: 0.75;
+}
+
+.instagram .botao {
+  margin-top: 30px;
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+
+.rodape {
+  background: var(--azul);
+  color: var(--bege);
+  padding: 72px 0 30px;
+}
+
+.rodape__topo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.rodape__marca {
+  font-family: var(--fonte-display);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--bege);
+}
+
+.rodape__slogan {
+  color: var(--dourado);
+  font-size: 0.72rem;
+}
+
+.rodape__links {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.rodape__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.92rem;
+  color: rgba(245, 241, 231, 0.85);
+  transition: color var(--duracao) var(--facilitador);
+}
+
+.rodape__links a:hover {
+  color: var(--dourado);
+}
+
+.rodape__links svg {
+  width: 17px;
+  height: 17px;
+}
+
+.rodape__base {
+  border-top: 1px solid rgba(245, 241, 231, 0.15);
+  padding-top: 26px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(245, 241, 231, 0.55);
+}
+
+/* ==========================================================================
+   Botão flutuante do WhatsApp
+   ========================================================================== */
+
+.whats-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--bege);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(43, 50, 96, 0.35);
+  opacity: 0;
+  transform: translateY(12px) scale(0.9);
+  pointer-events: none;
+  transition: opacity var(--duracao) var(--facilitador),
+    transform var(--duracao) var(--facilitador), background 200ms;
+}
+
+.whats-flutuante.visivel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.whats-flutuante:hover {
+  background: var(--azul-escuro);
+}
+
+.whats-flutuante svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ==========================================================================
+   Utilidades de revelação ao rolar
+   ========================================================================== */
+
+.revelar {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 900ms var(--facilitador), transform 900ms var(--facilitador);
+}
+
+.revelar.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
